@@ -1,0 +1,31 @@
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile-Backend
+    image: aeris-backend:latest
+    container_name: aeris-backend
+    ports:
+      - "8000:8000"
+    networks:
+      - aeris-network
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile-frontend
+    image: aeris-frontend:latest
+    container_name: aeris-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      BACKEND_URL: "http://backend:8000"
+    depends_on:
+      - backend
+    networks:
+      - aeris-network
+
+networks:
+  aeris-network:
+    driver: bridge
